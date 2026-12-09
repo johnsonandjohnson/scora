@@ -3,7 +3,7 @@ name = "scora"
 version = "0.1.0"
 description = "Systematic Core and R group analysis"
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "GPL-3.0" }
 authors = [
     { name = "Li, Xinhao [JRDUS]", email = "xli187@its.jnj.com" }
 ]
