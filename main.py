@@ -25,11 +25,11 @@ from src.scora.workflow_utils import (
 from src.scora import mcs, mcs_butina, mcs_bblean
 from src.scora.params import MCSParams
 from src.scora.core import assign_mols_to_series_optimized
-from src.scora.rgroup import collect_rgroups_from_clustering
+from src.scora.rgroup import collect_rgroups_from_clustering, filter_rgroup_summary
 
 
-def parse_args():
-    """Parse command-line arguments"""
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line argument parser"""
     parser = argparse.ArgumentParser(
         description='SCORA: Systematic Core and R-group Analysis - MCS Clustering Workflow',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -52,8 +52,6 @@ Examples:
 
   # CSV output instead of Parquet
   python main.py -i molecules.csv -o output/ --output-format csv
-
-Note: Polars and Parquet support are planned for future versions.
         """
     )
 
@@ -225,8 +223,8 @@ Note: Polars and Parquet support are planned for future versions.
         help='Chunk size for batch processing (default: 10000)'
     )
 
-    # R-group parameters (for future use)
-    rgroup = parser.add_argument_group('R-group extraction options (experimental)')
+    # R-group parameters
+    rgroup = parser.add_argument_group('R-group extraction options')
     rgroup.add_argument(
         '--min-rgroup-occurrence',
         type=int,
@@ -269,6 +267,12 @@ Note: Polars and Parquet support are planned for future versions.
              'takes precedence over the file)'
     )
 
+    return parser
+
+
+def parse_args():
+    """Parse command-line arguments"""
+    parser = build_parser()
     return parser, parser.parse_args()
 
 
@@ -526,13 +530,17 @@ def run_rgroup_extraction(params, output_dir, clusters_df, compounds_df, saved_f
         output_format=output_format
     )
 
+    # The network keeps every R-group (it prunes by --min-edge-occurrence); dropping
+    # nodes here would let transformation edges re-create them without counts.
+    saved_summary = filter_rgroup_summary(rgroup_summary, params.get('min_rgroup_occurrence', 1))
+
     # Save R-group summary
     output_ext = f".{output_format}"
     rgroup_summary_file = output_dir / f"rgroup_summary{output_ext}"
-    _write_table(rgroup_summary, rgroup_summary_file, output_format)
+    _write_table(saved_summary, rgroup_summary_file, output_format)
 
     print(f"R-group summary saved to: {rgroup_summary_file}", flush=True)
-    print(f"Total unique R-groups: {len(rgroup_summary)}", flush=True)
+    print(f"Total unique R-groups: {len(saved_summary)}", flush=True)
 
     # rgroups_by_series already saved incrementally by collect_rgroups_from_clustering
     saved_files['rgroup_summary'] = rgroup_summary_file
@@ -548,7 +556,7 @@ def run_rgroup_extraction(params, output_dir, clusters_df, compounds_df, saved_f
 
         saved_files['rgroup_transformations'] = transformation_file
 
-    print_rgroup_statistics(rgroup_summary)
+    print_rgroup_statistics(saved_summary)
 
     # Network analysis (if requested)
     if not params.get('analyze_network'):

@@ -1,5 +1,6 @@
 """Tests for the MCSParams parameter object."""
 
+import dataclasses
 import unittest
 
 from src.scora.params import MCSParams
@@ -60,7 +61,7 @@ class TestMCSParamsImmutability(unittest.TestCase):
 
     def test_is_frozen(self):
         params = MCSParams()
-        with self.assertRaises(Exception):
+        with self.assertRaises(dataclasses.FrozenInstanceError):
             params.core_mol_ratio = 0.9
 
     def test_replace_returns_a_new_object(self):

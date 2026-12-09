@@ -14,7 +14,7 @@ from pathlib import Path
 from argparse import ArgumentParser
 import ast
 
-from src.scora.rgroup import collect_rgroups_from_clustering
+from src.scora.rgroup import collect_rgroups_from_clustering, filter_rgroup_summary
 
 
 def build_parser():
@@ -27,7 +27,7 @@ Examples:
   python extract_rgroups.py -s output/clusters.parquet -m output/compounds.parquet -o rgroups/
 
   # From main.py CSV output
-  python extract_rgroups.py -s output/chemical_series.csv -m output/molecules_with_series.csv -o rgroups/
+  python extract_rgroups.py -s output/clusters.csv -m output/compounds.csv -o rgroups/
 
   # From legacy workflow output
   python extract_rgroups.py -s output/chemical_series.csv -m output/molecules_with_series.csv -o rgroups/
@@ -49,8 +49,8 @@ Examples:
                         help="Output file format (default: parquet)")
 
     # Options
-    parser.add_argument("--min-occurrence", type=int, default=1,
-                        help="Minimum occurrence count to include R-group in summary (default: 1)")
+    parser.add_argument("--min-occurrence", type=int, default=2,
+                        help="Minimum occurrence count to include R-group in summary (default: 2, same as main.py --min-rgroup-occurrence)")
 
     parser.add_argument("--n-jobs", type=int, default=8,
                         help="Number of parallel jobs for R-group decomposition (default: 8, use 1 to disable)")
@@ -122,12 +122,7 @@ def save_outputs(args, output_dir, rgroup_summary, rgroups_by_series, transforma
 
     :return: The possibly filtered rgroup_summary
     """
-    # Filter by minimum occurrence
-    if args.min_occurrence > 1:
-        print(f"\nFiltering R-groups with occurrence >= {args.min_occurrence}")
-        rgroup_summary = rgroup_summary[
-            rgroup_summary['Occurrence_Count'] >= args.min_occurrence
-        ].reset_index(drop=True)
+    rgroup_summary = filter_rgroup_summary(rgroup_summary, args.min_occurrence)
 
     output_ext = f".{args.output_format}"
     summary_file = output_dir / f"rgroup_summary{output_ext}"

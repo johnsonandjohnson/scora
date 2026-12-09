@@ -71,9 +71,9 @@ ls -d example_output_* 2>/dev/null | while read dir; do
     if [ -f "$dir/compounds.parquet" ]; then
         echo "    ✓ compounds.parquet"
         echo "    ✓ clusters.parquet"
-    elif [ -f "$dir/molecules_with_series.csv" ]; then
-        echo "    ✓ molecules_with_series.csv"
-        echo "    ✓ chemical_series.csv"
+    elif [ -f "$dir/compounds.csv" ]; then
+        echo "    ✓ compounds.csv"
+        echo "    ✓ clusters.csv"
     fi
 done
 echo ""

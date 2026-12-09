@@ -3,12 +3,11 @@
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
-from typing import List, Dict, Tuple
-from rdkit import Chem
+from typing import List
 from rdkit.Chem import DataStructs
 from rdkit.ML.Cluster import Butina
 
-from .utils import collect_fps, smi2mol
+from .utils import collect_fps
 from .params import MCSParams
 
 
@@ -42,7 +41,7 @@ def butina_cluster(smi_list, distance_cutoff=0.85, n_jobs=8):
     return clusters
 
 
-def butina_cluster_with_cutoffs(smi_list, distance_cutoffs=[0.85], n_jobs=8):
+def butina_cluster_with_cutoffs(smi_list, distance_cutoffs=(0.85,), n_jobs=8):
     """
     Perform Butina clustering with multiple distance cutoffs.
 

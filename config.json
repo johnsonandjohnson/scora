@@ -21,7 +21,7 @@
     "population": 0.8,
     "cmr_threshold": 0.5,
     "atom_match": "any",
-    "bond_match": "any"
+    "bond_match": "exact"
   },
 
   "hierarchical_parameters": {
