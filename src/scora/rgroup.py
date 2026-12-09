@@ -12,9 +12,7 @@ import ast
 import time
 import itertools
 from collections import defaultdict
-from functools import lru_cache
 from pathlib import Path
-from threading import Lock
 from joblib import Parallel, delayed
 
 from rdkit import Chem
@@ -431,7 +429,7 @@ def _build_transformation_outputs(rgroup_summary, transformation_counts):
     # Count how many transformations each R-group participates in
     rgroup_transformation_counts = defaultdict(int)
     if transformation_counts:
-        for (rg1, rg2), count in transformation_counts.items():
+        for rg1, rg2 in transformation_counts:
             rgroup_transformation_counts[rg1] += 1
             rgroup_transformation_counts[rg2] += 1
 
@@ -447,6 +445,15 @@ def _build_transformation_outputs(rgroup_summary, transformation_counts):
         {'rg_1': pair[0], 'rg_2': pair[1], 'occurrence_count': count}
         for pair, count in transformation_counts.items()
     ]).sort_values('occurrence_count', ascending=False).reset_index(drop=True)
+
+
+def filter_rgroup_summary(rgroup_summary, min_occurrence):
+    """Keep R-groups with Occurrence_Count >= min_occurrence; values <= 1 keep all."""
+    if min_occurrence <= 1:
+        return rgroup_summary
+    return rgroup_summary[
+        rgroup_summary['Occurrence_Count'] >= min_occurrence
+    ].reset_index(drop=True)
 
 
 def collect_rgroups_from_clustering(

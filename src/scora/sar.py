@@ -219,7 +219,7 @@ def _render_ylabels(ax, matrix, position_colors):
 
 def _highlight_drugs(ax, df, matrix, main_position, highlight_compounds):
     """Mark the cells of named reference compounds with a star and a label."""
-    for drug_name, marker_style in highlight_compounds.items():
+    for drug_name in highlight_compounds:
         drug_rows = df[df['drug_name'] == drug_name]
         if len(drug_rows) == 0:
             continue

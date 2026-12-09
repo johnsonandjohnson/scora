@@ -1,14 +1,11 @@
 """Functions for assigning molecules to chemical series and R-group analysis"""
 
-import numpy as np
 import pandas as pd
 from rdkit import Chem
-from functools import partial
 from collections import defaultdict
 from joblib import Parallel, delayed
 from tqdm import tqdm
 from typing import List, Dict, Tuple, Any, Optional
-from .utils import mapper
 
 
 def mol_has_core(mol, core_mol, cmr_threshold=0.5):

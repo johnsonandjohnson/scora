@@ -30,8 +30,8 @@ def inspect_results(output_dir: str):
         compounds = pd.read_parquet(compounds_file)
         clusters = pd.read_parquet(clusters_file)
     else:
-        compounds_file = output_path / 'molecules_with_series.csv'
-        clusters_file = output_path / 'chemical_series.csv'
+        compounds_file = output_path / 'compounds.csv'
+        clusters_file = output_path / 'clusters.csv'
 
         if compounds_file.exists():
             print("Format: CSV")
@@ -83,7 +83,7 @@ def inspect_results(output_dir: str):
         additional_files.extend(output_path.glob(pattern))
 
     if additional_files:
-        print(f"\n\nADDITIONAL DATA")
+        print("\n\nADDITIONAL DATA")
         print("-" * 60)
         for f in additional_files:
             print(f"  {f.name}")
