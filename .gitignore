@@ -1,0 +1,43 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+## claude
+.claude*/
+
+#mcs os
+.DS_Store
+
+# Local user configs
+configs/local*.json
+
+# Example outputs
+examples/example_output*/
+example_output*/
+
+# Test outputs
+test_output*/
+
+#manuscript draft folder
+ChEMBL33*/
+# dev doc
+dev_doc*/
+#dev folder
+_dev/
+
+
+
+# SonarQube scan: internal config, working dir and evidence bundle
+sonar-project.properties
+.scannerwork/
+sonar_evidence/

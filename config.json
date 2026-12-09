@@ -1,0 +1,61 @@
+{
+  "_description": "SCORA Unified Configuration",
+  "_note": "Keys starting with '_' are comments and ignored by the loader. Change 'method' to switch between clustering algorithms.",
+
+  "method": "hierarchical",
+  "force": false,
+
+  "input_options": {
+    "smiles_col": null,
+    "skip_smiles_validation": false
+  },
+
+  "output_options": {
+    "output_format": "parquet"
+  },
+
+  "mcs_parameters": {
+    "min_cluster_size": 5,
+    "max_cluster_size": 100,
+    "core_mol_ratio": 0.5,
+    "population": 0.8,
+    "cmr_threshold": 0.5,
+    "atom_match": "any",
+    "bond_match": "any"
+  },
+
+  "hierarchical_parameters": {
+    "subseries": false,
+    "calc_intra_dist": false
+  },
+
+  "two_stage_parameters": {
+    "butina_cutoff": 0.85
+  },
+
+  "hybrid_parameters": {
+    "bb_threshold": 0.35,
+    "hierarchical_threshold": 1000,
+    "bb_threshold_increment": 0.1,
+    "allow_subseries": false,
+    "branching_factor": 50
+  },
+
+  "rgroup_options": {
+    "extract_rgroups": false,
+    "min_rgroup_occurrence": 2
+  },
+
+  "network_options": {
+    "analyze_network": false,
+    "min_edge_occurrence": 1,
+    "community_resolution": 1.0,
+    "max_gaps": 1000,
+    "min_gap_score": 0.1
+  },
+
+  "performance": {
+    "n_jobs": 8,
+    "chunksize": 10000
+  }
+}
