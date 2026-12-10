@@ -63,7 +63,7 @@ The published multi-panel figures were assembled from these panels by hand.
 |---|---|---|
 | 1 | `fig1_workflow.png` | `generate_method_figures.py` |
 | 2a, 2b | `fig2a_hierarchical_mcs.png`, `fig2b_hybrid_bitbirch.png` | `generate_method_figures.py` |
-| 3a | `series92_core.png`, `series92_members.png` | `sar_figures.py` |
+| 3a | `series1457_core.png`, `series1457_members.png` | `sar_figures.py` |
 | 3b | `molecules_per_core_pie.png` | `analyze_hybrid_results.py` |
 | 3c | `core_properties.png` | `analyze_hybrid_results.py` |
 | 4a | `target_class_pie.png` | `analyze_hybrid_results.py` |

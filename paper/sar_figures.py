@@ -3,7 +3,7 @@
 Draw the example-series panels of the SCORA manuscript.
 
 Panels (manuscript figure in brackets):
-  series92_core.png, series92_members.png       [Fig 3a]  hybrid clustering, ChEMBL33
+  series1457_core.png, series1457_members.png   [Fig 3a]  hybrid clustering, ChEMBL33
   series258_core.png, series258_sar_heatmap.png [Fig 5]   hierarchical clustering, VEGFR2
   series58_core.png, series58_members.png,
   series58_pchembl_dist.png                     [Fig 6]   hierarchical clustering, VEGFR2
@@ -81,6 +81,13 @@ def draw_members(smarts, members, save_path, n=24, per_row=6):
         legends = None
     query = Chem.MolFromSmarts(smarts)
     mols = [Chem.MolFromSmiles(s) for s in ordered.SMILES]
+    # Draw every member with its core in the same orientation as the first one.
+    reference = mols[0]
+    rdDepictor.Compute2DCoords(reference)
+    for mol in mols[1:]:
+        rdDepictor.GenerateDepictionMatching2DStructure(
+            mol, reference, refPatt=query, acceptFailure=True
+        )
     highlights = [list(m.GetSubstructMatch(query)) for m in mols]
     img = Draw.MolsToGridImage(
         mols, molsPerRow=per_row, subImgSize=(250, 200),
@@ -107,12 +114,11 @@ def draw_activity_histogram(series_id, members, save_path):
     print(f"  Saved: {save_path}")
 
 
-def fig3a_hybrid_series(series_id=92):
+def fig3a_hybrid_series(series_id=1457):
     clusters, compounds = load_results("hybrid_clustering")
     smarts, members = series_members(series_id, clusters, compounds)
-    # Series 92 varies at 10 positions; Fig 3a shows the four that one member fills.
-    draw_core(smarts, members, FIGS_DIR / f"series{series_id}_core.png", template_index=6)
-    draw_members(smarts, members, FIGS_DIR / f"series{series_id}_members.png")
+    draw_core(smarts, members, FIGS_DIR / f"series{series_id}_core.png")
+    draw_members(smarts, members, FIGS_DIR / f"series{series_id}_members.png", n=16, per_row=4)
 
 
 def fig5_sar_heatmap(series_id=258):
@@ -149,7 +155,7 @@ def fig6_series_overview(series_id=58):
 
 
 def main():
-    print("Fig 3a: hybrid series 92")
+    print("Fig 3a: hybrid series 1457")
     fig3a_hybrid_series()
     print("Fig 5: VEGFR2 series 258")
     fig5_sar_heatmap()
