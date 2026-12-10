@@ -193,3 +193,4 @@ Extra columns per method:
 - [`CONFIG.md`](CONFIG.md): the parameter reference, with tuning guidance
 - [`config.json`](config.json): every parameter with its default
 - [`examples/`](examples/): test data, `examples/run_examples.sh` and `examples/inspect_results.py`
+- [`paper/`](paper/): the scripts, configs and data pointer that reproduce the SCORA manuscript
