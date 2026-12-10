@@ -11,7 +11,7 @@ This folder reproduces the results, tables and figures of the SCORA manuscript
 ## Data
 
 The inputs and the SCORA outputs are too large for git. Download them from Zenodo:
-**[https://doi.org/10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX)**.
+**[https://doi.org/10.5281/zenodo.25072158](https://doi.org/10.5281/zenodo.25072158)**.
 Put the three input files in `paper/data/` and unzip `hybrid_clustering.zip` and `mcs_clustering.zip` there,
 so that the folder looks like this:
 
