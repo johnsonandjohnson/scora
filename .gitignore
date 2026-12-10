@@ -41,3 +41,7 @@ _dev/
 sonar-project.properties
 .scannerwork/
 sonar_evidence/
+
+# Manuscript data (download from Zenodo, see paper/README.md) and generated figures
+paper/data
+paper/figs/

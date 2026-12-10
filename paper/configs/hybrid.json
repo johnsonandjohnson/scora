@@ -1,0 +1,22 @@
+{
+  "_description": "Experiment 1: hybrid BitBIRCH-hierarchical MCS clustering of the 299,525-compound ChEMBL33 BF_100 library.",
+  "_note": "min_rgroup_occurrence = 1 keeps every R-group in rgroup_summary, as in the manuscript (the CLI default of 2 drops singletons).",
+  "method": "hybrid",
+  "bb_threshold": 0.35,
+  "hierarchical_threshold": 1000,
+  "bb_threshold_increment": 0.1,
+  "allow_subseries": false,
+  "branching_factor": 50,
+  "min_cluster_size": 10,
+  "max_cluster_size": 100,
+  "core_mol_ratio": 0.5,
+  "population": 0.8,
+  "cmr_threshold": 0.5,
+  "atom_match": "any",
+  "bond_match": "any",
+  "extract_rgroups": true,
+  "min_rgroup_occurrence": 1,
+  "output_format": "parquet",
+  "n_jobs": 8,
+  "chunksize": 10000
+}

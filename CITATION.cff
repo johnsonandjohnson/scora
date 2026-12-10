@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use SCORA, please cite it as below."
+title: "SCORA: Systematic Core and R-group Analysis"
+version: 0.1.0
+license: GPL-3.0-only
+repository-code: "https://github.com/johnsonandjohnson/scora"
+abstract: >-
+  SCORA is an open-source Python toolkit that scales maximum common substructure (MCS)
+  clustering to identify chemical series in large compound libraries and extract
+  R-groups at all variable positions of each series.
+keywords:
+  - cheminformatics
+  - maximum common substructure
+  - clustering
+  - R-group decomposition
+  - structure-activity relationship
+authors:
+  - family-names: Li
+    given-names: Xinhao
+    affiliation: "Johnson & Johnson Innovative Medicine"
+  - family-names: Wicke
+    given-names: Drew
+    affiliation: "Johnson & Johnson Innovative Medicine"
+  - family-names: Heyndrickx
+    given-names: Wouter
+    affiliation: "Johnson & Johnson Innovative Medicine"
+  - family-names: Ceulemans
+    given-names: Hugo
+    affiliation: "Johnson & Johnson Innovative Medicine"
+  - family-names: Varsakelis
+    given-names: Christos
+    affiliation: "Johnson & Johnson Innovative Medicine"
